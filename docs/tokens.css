@@ -1,0 +1,61 @@
+/* Hallmark · v2.0.0 · theme: midnight-rounded (custom refinement) · genre: atmospheric · shape: cinema-showcase · hero: centered-stage · nav: floating-bar · footer: statement · signature: full-width video comparisons with synchronized 60s storage curve */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · cut checkpoints table and tight split-screen video frames so every rollout plays at full cinema width */
+
+:root {
+  /* Deep cinematic obsidian-midnight palette (OKLCH) */
+  --color-paper: oklch(13% 0.028 262);
+  --color-paper-2: oklch(17.5% 0.032 262);
+  --color-paper-3: oklch(22% 0.036 262);
+  --color-ink: oklch(96% 0.012 250);
+  --color-ink-2: oklch(86% 0.024 252);
+  --color-muted: oklch(71% 0.025 256);
+  --color-rule: oklch(28% 0.035 262);
+  --color-rule-2: oklch(38% 0.04 260);
+  --color-accent: oklch(78% 0.12 228);
+  --color-accent-soft: oklch(78% 0.12 228 / 0.14);
+  --color-accent-ink: oklch(14% 0.03 262);
+  --color-focus: oklch(84% 0.12 226);
+  --color-frame-edge: oklch(96% 0.012 250 / 0.1);
+  --color-sheet: oklch(97.5% 0.005 250);
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --display-weight: 700;
+  --tracking-display: -0.025em;
+
+  /* Type scale */
+  --text-label: 0.9rem;
+  --text-body: 1rem;
+  --text-lede: 1.15rem;
+  --text-title: 1.35rem;
+  --text-section: clamp(2rem, 3vw, 2.75rem);
+  --text-display: clamp(1.7rem, 2.7vw, 2.75rem);
+  --text-fig: clamp(1.75rem, 2.4vw, 2.25rem);
+
+  /* Spacing scale */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6.5rem;
+
+  /* Smooth rounded geometry & motion */
+  --radius-card: 20px;
+  --radius-media: 14px;
+  --radius-icon: 12px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 28px 60px -24px oklch(5% 0.03 262 / 0.75);
+  --container-max: 1480px;
+  --banner-height: 4.5rem;
+  --z-sticky: 10;
+  --z-sticky-nav: 30;
+  --dur-short: 180ms;
+  --dur-long: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

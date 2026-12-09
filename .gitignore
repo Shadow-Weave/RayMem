@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.DS_Store
+Thumbs.db
+checkpoints/
+third_party/
+outputs/
+*.mp4
+!docs/media/*.mp4
+*.pt
+*.pth
+*.ckpt
+*.log
+.venv/
+venv/
+.env

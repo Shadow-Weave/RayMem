@@ -1,0 +1,17 @@
+torch>=2.4.0
+torchvision
+numpy>=1.24.0,<2.3.0
+Pillow
+safetensors>=0.4.0
+diffusers>=0.30.0
+transformers>=4.44.0
+einops
+easydict
+ftfy
+regex
+huggingface_hub>=0.24.0
+opencv-python
+scipy
+# Optional (only required for the --method depthmem baseline):
+# omegaconf
+# timm

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "feudal_japan_return_20s",
+    "scene": "FeudalJapan",
+    "trajectory": "FeudalJapan_0",
+    "num_blocks": 20,
+    "description": "20s out-and-back return trajectory in FeudalJapan",
+    "seed_path": "demos/feudal_japan_return_20s/seed.png",
+    "seed_sha256": "bd21f448248701b523248a4797507268e8d311b8fdbfe91a6af6aa25b15ecc71",
+    "camera_path": "demos/feudal_japan_return_20s/cameras.npz",
+    "prompt_path": "text/feudal_japan.safetensors"
+  },
+  {
+    "id": "clothing_store_return_20s",
+    "scene": "ClothingStore",
+    "trajectory": "ClothingStore_0",
+    "num_blocks": 20,
+    "description": "20s out-and-back return trajectory in ClothingStore",
+    "seed_path": "demos/clothing_store_return_20s/seed.png",
+    "seed_sha256": "4c9845d7df19188a6bacc1b9f87b0aea1ab08e25f21b944d41b5e0a9df5a7b39",
+    "camera_path": "demos/clothing_store_return_20s/cameras.npz",
+    "prompt_path": "text/clothing_store.safetensors"
+  },
+  {
+    "id": "feudal_japan_loop_60s",
+    "scene": "FeudalJapan",
+    "trajectory": "FeudalJapan_0",
+    "num_blocks": 60,
+    "description": "60s two-lap loop trajectory in FeudalJapan",
+    "seed_path": "demos/feudal_japan_loop_60s/seed.png",
+    "seed_sha256": "d4c463e15c4503dd12776b91388df1c9ce8c8de8ff9643ffd81bb2fdc2fc136e",
+    "camera_path": "demos/feudal_japan_loop_60s/cameras.npz",
+    "prompt_path": "text/feudal_japan.safetensors"
+  },
+  {
+    "id": "orbia_peek_22s",
+    "scene": "Orbia",
+    "trajectory": "Orbia_0",
+    "num_blocks": 23,
+    "description": "22.25s real-world peek-occlude-retract trajectory from Orbia",
+    "seed_path": "demos/orbia_peek_22s/seed.png",
+    "seed_sha256": "297aa5023eeda556d0a747ccddb705cc328815f807096932d5e8724681c20e98",
+    "camera_path": "demos/orbia_peek_22s/cameras.npz",
+    "prompt_path": "text/orbia_peek.safetensors",
+    "num_frames": 357
+  }
+]

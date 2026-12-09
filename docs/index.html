@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RayMem: Ray-Indexed Memory for Consistent Video World Models</title>
+  <meta name="description" content="RayMem stores past observations as ray-patch records addressed by exact camera rays, achieving consistent long-horizon video world models without depth estimation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="wordmark" href="#top">RayMem</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#method">Method</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#citation">Citation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <h1>RayMem: Ray-Indexed Memory for Consistent Video World Models</h1>
+          <p class="hero-lede">A depth-free patch memory addressed directly by exact observation rays from commanded camera poses.</p>
+          <div class="affiliations" aria-label="Affiliations">
+            <span class="affil-pill">Shanghai Jiao Tong University</span>
+            <span class="affil-pill">Shadoweave</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn--primary" href="#results">Explore Results</a>
+            <a class="btn btn--secondary" href="https://github.com/Shadow-Weave/RayMem" target="_blank" rel="noopener">GitHub Code</a>
+            <a class="btn btn--secondary" href="https://huggingface.co/dajiang-le/RayMem" target="_blank" rel="noopener">Hugging Face Weights</a>
+            <a class="btn btn--secondary" href="https://arxiv.org/abs/2612.13043" target="_blank" rel="noopener">Paper (arXiv)</a>
+          </div>
+        </div>
+
+        <figure class="cinema-stage">
+          <div class="video-frame">
+            <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="./media/hero_poster.png">
+              <source src="./media/20s_clothing_store_return.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="stage-bar">
+            <span>Generated videos across six memory methods on a 20 s out-and-back revisit path (ClothingStore). Right: top-view camera trajectory showing motion direction and current pose.</span>
+            <button type="button" class="stage-btn" id="hero-toggle" aria-pressed="false">Pause</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--raised" id="method">
+      <div class="container">
+        <div class="section-head">
+          <h2>Method</h2>
+          <p class="section-desc">Built on <a class="inline-link" href="https://arxiv.org/abs/2503.20314" target="_blank" rel="noopener">Wan2.1-1.3B</a>. Instead of whole-frame poses (2D) or estimated depth points (3D), RayMem indexes each latent patch by its exact camera ray.</p>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="hl-card">
+            <div class="hl-top">
+              <span class="hl-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="12" r="2"/>
+                  <path d="M7 12l13-6M7 12h13M7 12l13 6"/>
+                </svg>
+              </span>
+              <span class="hl-metric">Depth-free</span>
+            </div>
+            <p class="hl-desc">Exact ray-patch addressing from commanded poses. 12.05 GiB peak VRAM, with zero depth estimator overhead.</p>
+          </article>
+
+          <article class="hl-card">
+            <div class="hl-top">
+              <span class="hl-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="6" rx="8" ry="3"/>
+                  <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/>
+                  <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+                </svg>
+              </span>
+              <span class="hl-metric">4.1 MB (20 s)</span>
+            </div>
+            <p class="hl-desc">Merges redundant patches on revisit: 4.1 MB mean storage at 20 s (vs. 9.0 MB for 2D frame libraries) and 4.9 to 9.7 MB over 60 s.</p>
+          </article>
+
+          <article class="hl-card">
+            <div class="hl-top">
+              <span class="hl-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 17l6-6 4 4 8-8"/>
+                  <path d="M15 7h6v6"/>
+                </svg>
+              </span>
+              <span class="hl-metric">+1.1 / +2.6 dB</span>
+            </div>
+            <p class="hl-desc">Revisit PSNR gain over 2D (13.38 dB) and 3D (11.80 dB) memories across 104 unseen 20 s paths (RayMem: 14.44 dB).</p>
+          </article>
+
+          <article class="hl-card">
+            <div class="hl-top">
+              <span class="hl-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M3.6 9h16.8M3.6 15h16.8"/>
+                  <path d="M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"/>
+                </svg>
+              </span>
+              <span class="hl-metric">69.52 Orbia (#1 at 1.3B)</span>
+            </div>
+            <p class="hl-desc">Ranks 4th overall and #1 among 1.3B models across 720 <a class="inline-link" href="https://arxiv.org/abs/2610.20693" target="_blank" rel="noopener">Orbia</a> trajectories, surpassing Matrix-Game 3.5 (5B), HY-WorldPlay (8B), SANA-WM (2.6B), and Voyager (13B).</p>
+          </article>
+        </div>
+
+        <div class="figure-stack">
+          <figure class="figure-card">
+            <div class="figure-sheet">
+              <img src="./media/figures/teaser.png" alt="Comparison of 2D frame memory, 3D depth memory, and RayMem ray-patch memory with revisit accuracy" loading="lazy">
+            </div>
+            <figcaption class="figure-caption">
+              <strong>Why ray-indexed memory.</strong> 2D memories index whole frames by camera pose and merge at frame granularity, introducing error across different viewpoints; 3D memories lift patches with noisy estimated depth; RayMem indexes each patch by its exact camera ray.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="results">
+      <div class="container">
+        <div class="section-head">
+          <h2>Results</h2>
+          <p class="section-desc">Evaluated on 104 unseen 20 s trajectories from <a class="inline-link" href="https://arxiv.org/abs/2506.03141" target="_blank" rel="noopener">Context-as-Memory</a>, 60 s long-horizon revisits, and 720 zero-shot trajectories on <a class="inline-link" href="https://arxiv.org/abs/2610.20693" target="_blank" rel="noopener">Orbia</a>.</p>
+        </div>
+
+        <div class="result-group" id="comparisons">
+          <div class="result-subhead">
+            <h3>Baseline Comparisons (20 s)</h3>
+            <span class="meta-readout">Same seed frame and commanded camera path across all six methods</span>
+          </div>
+
+          <div class="seg-bar" role="group" aria-label="Select 20-second scene">
+            <button type="button" class="seg-btn" data-scene-20="20s_clothing_store_return.mp4" data-label="ClothingStore, 20 s out-and-back return (right: top-view camera path)" aria-pressed="true">ClothingStore return</button>
+            <button type="button" class="seg-btn" data-scene-20="20s_container_yard_loop.mp4" data-label="ContainerYard, 20 s loop (right: top-view camera path)" aria-pressed="false">ContainerYard loop</button>
+            <button type="button" class="seg-btn" data-scene-20="20s_feudal_japan_loop.mp4" data-label="FeudalJapan, 20 s triangular loop (right: top-view camera path)" aria-pressed="false">FeudalJapan loop</button>
+            <button type="button" class="seg-btn" data-scene-20="20s_feudal_japan_return.mp4" data-label="FeudalJapan, 20 s out-and-back return (right: top-view camera path)" aria-pressed="false">FeudalJapan return</button>
+            <button type="button" class="seg-btn" data-scene-20="20s_ancient_temple_return.mp4" data-label="AncientTemple, 20 s out-and-back return (right: top-view camera path)" aria-pressed="false">AncientTemple return</button>
+            <button type="button" class="seg-btn" data-scene-20="20s_anime_city_return.mp4" data-label="AnimeCitySuburbs, 20 s out-and-back return (right: top-view camera path)" aria-pressed="false">AnimeCity return</button>
+          </div>
+
+          <div class="cinema-stage">
+            <div class="media-pane" id="cmp-video-pane">
+              <div class="video-frame">
+                <video id="cmp-video" controls muted loop playsinline preload="metadata">
+                  <source src="./media/20s_clothing_store_return.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="meter" aria-hidden="true">
+                <span class="meter-fill" id="cmp-meter"></span>
+              </div>
+            </div>
+
+            <div class="media-pane figure-sheet" id="cmp-static-pane" hidden>
+              <img src="./media/figures/qualitative.png" alt="First visit versus revisit frames on ClothingStore and ContainerYard across six methods" loading="lazy">
+            </div>
+
+            <div class="player-controls">
+              <span class="meta-readout" id="cmp-caption">ClothingStore, 20 s out-and-back return (right: top-view camera path)</span>
+              <div class="control-group">
+                <button type="button" class="stage-btn" data-speed-target="cmp" data-speed="1" aria-pressed="true">1x</button>
+                <button type="button" class="stage-btn" data-speed-target="cmp" data-speed="1.5" aria-pressed="false">1.5x</button>
+                <button type="button" class="stage-btn" data-speed-target="cmp" data-speed="2" aria-pressed="false">2x</button>
+                <button type="button" class="stage-btn" id="cmp-restart">Restart</button>
+                <span class="control-sep" aria-hidden="true"></span>
+                <button type="button" class="stage-btn" id="cmp-view-toggle" aria-pressed="false">Static comparison</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-group" id="long-horizon">
+          <div class="result-subhead">
+            <h3>Long-Horizon Consistency (60 s)</h3>
+            <span class="meta-readout">RayMem preserves scene structure across repeated passes over 60 seconds</span>
+          </div>
+
+          <div class="seg-bar" role="group" aria-label="Select 60-second trajectory">
+            <button type="button" class="seg-btn" data-scene-60="60s_japan_repeat3.mp4" data-label="FeudalJapan, 60 s three-pass repeated revisit" aria-pressed="true">FeudalJapan 3-pass</button>
+            <button type="button" class="seg-btn" data-scene-60="60s_japan_return.mp4" data-label="FeudalJapan, 60 s out-and-back (30 s out, 30 s back)" aria-pressed="false">FeudalJapan 60 s return</button>
+            <button type="button" class="seg-btn" data-scene-60="60s_temple_return.mp4" data-label="AncientTemple, 60 s out-and-back" aria-pressed="false">AncientTemple 60 s return</button>
+          </div>
+
+          <div class="cinema-stage">
+            <div class="media-pane" id="long-video-pane">
+              <div class="video-frame">
+                <video id="long-video" controls muted loop playsinline preload="metadata">
+                  <source src="./media/60s_japan_repeat3.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+            <div class="media-pane figure-sheet" id="long-static-pane" hidden>
+              <img src="./media/figures/long_60s.png" alt="60-second repeated revisit comparison at 20 s, 40 s, and 60 s between No memory and RayMem" loading="lazy">
+            </div>
+
+            <div class="player-controls">
+              <span class="meta-readout" id="long-caption">FeudalJapan, 60 s three-pass repeated revisit · 0.0 s / 60.0 s</span>
+              <div class="control-group">
+                <button type="button" class="stage-btn" data-speed-target="long" data-speed="1" aria-pressed="true">1x</button>
+                <button type="button" class="stage-btn" data-speed-target="long" data-speed="1.5" aria-pressed="false">1.5x</button>
+                <button type="button" class="stage-btn" data-speed-target="long" data-speed="2" aria-pressed="false">2x</button>
+                <button type="button" class="stage-btn" id="long-restart">Restart</button>
+                <span class="control-sep" aria-hidden="true"></span>
+                <button type="button" class="stage-btn" id="long-view-toggle" aria-pressed="false">Static comparison</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-group" id="orbia">
+          <div class="result-subhead">
+            <h3>Zero-Shot Generalization (Orbia)</h3>
+            <span class="meta-readout">Multi-source real-world and synthetic trajectories without retraining</span>
+          </div>
+
+          <div class="orbia-grid">
+            <figure class="orbia-item">
+              <div class="video-frame">
+                <video controls muted loop playsinline preload="metadata">
+                  <source src="./media/orbia_case_0001.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="orbia-caption">
+                <span class="orbia-title">Self-recorded courtyard</span>
+                <span class="orbia-sub">Peek, occlude, retract (22 s)</span>
+              </figcaption>
+            </figure>
+
+            <figure class="orbia-item">
+              <div class="video-frame">
+                <video controls muted loop playsinline preload="metadata">
+                  <source src="./media/orbia_case_0256.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="orbia-caption">
+                <span class="orbia-title">ScanNet++ interior</span>
+                <span class="orbia-sub">Lateral out-and-back (22 s)</span>
+              </figcaption>
+            </figure>
+
+            <figure class="orbia-item">
+              <div class="video-frame">
+                <video controls muted loop playsinline preload="metadata">
+                  <source src="./media/orbia_case_0517.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="orbia-caption">
+                <span class="orbia-title">SpatialVID room</span>
+                <span class="orbia-sub">Peek, occlude, retract (22 s)</span>
+              </figcaption>
+            </figure>
+
+            <figure class="orbia-item">
+              <div class="video-frame">
+                <video controls muted loop playsinline preload="metadata">
+                  <source src="./media/orbia_case_0088.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="orbia-caption">
+                <span class="orbia-title">Unreal Engine lab</span>
+                <span class="orbia-sub">Orbit around anchor (22 s)</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--raised" id="citation">
+      <div class="container">
+        <div class="section-head">
+          <h2>Citation</h2>
+          <p class="section-desc">Inference code and weights are released under Apache 2.0 on <a class="inline-link" href="https://github.com/Shadow-Weave/RayMem" target="_blank" rel="noopener">GitHub</a> and <a class="inline-link" href="https://huggingface.co/dajiang-le/RayMem" target="_blank" rel="noopener">Hugging Face</a>.</p>
+        </div>
+
+        <div class="bib-box">
+          <div class="bib-head">
+            <h3>BibTeX</h3>
+            <button type="button" class="stage-btn" id="copy-bib">Copy citation</button>
+          </div>
+          <pre class="bib-pre" id="bib-text">@article{raymem2026,
+  title         = {RayMem: Ray-Indexed Memory for Consistent Video World Models},
+  year          = {2026},
+  eprint        = {2612.13043},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.13043}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="wordmark">RayMem</span>
+      <div class="footer-links">
+        <a href="https://github.com/Shadow-Weave/RayMem" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/dajiang-le/RayMem" target="_blank" rel="noopener">Hugging Face</a>
+        <a href="https://arxiv.org/abs/2503.20314" target="_blank" rel="noopener">Wan2.1</a>
+        <a href="https://arxiv.org/abs/2506.03141" target="_blank" rel="noopener">Context-as-Memory</a>
+        <a href="https://arxiv.org/abs/2610.20693" target="_blank" rel="noopener">Orbia</a>
+        <a href="https://github.com/Shadow-Weave/RayMem/blob/main/LICENSE" target="_blank" rel="noopener">Apache 2.0</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
