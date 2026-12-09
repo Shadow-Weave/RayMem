@@ -32,7 +32,7 @@
 
 ---
 
-## Results
+## Showcase
 
 <p align="center">
   <img src="docs/figures/qualitative.png" width="96%" alt="Qualitative Comparison Across Baselines"/>
