@@ -9,7 +9,7 @@ from pathlib import Path
 
 from huggingface_hub import hf_hub_download
 
-DEFAULT_REPO_ID = 'dajiang-le/RayMem'
+DEFAULT_REPO_ID = 'Shadow-Weave/RayMem'
 
 WEIGHT_FILES = {
     'raymem': 'raymem.safetensors',

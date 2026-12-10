@@ -2,7 +2,7 @@
 
 # RayMem: Ray-Indexed Memory for Consistent Video World Models
 
-[![Checkpoints](https://img.shields.io/badge/🤗%20HuggingFace-RayMem-yellow.svg)](https://huggingface.co/dajiang-le/RayMem)
+[![Checkpoints](https://img.shields.io/badge/🤗%20HuggingFace-RayMem-yellow.svg)](https://huggingface.co/Shadow-Weave/RayMem)
 [![Paper](https://img.shields.io/badge/arXiv-2612.13043-b31b1b.svg)](https://arxiv.org/abs/2612.13043)
 [![Project Page](https://img.shields.io/badge/Project%20Page-Website-4b44ce.svg)](https://shadow-weave.github.io/RayMem/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
@@ -52,7 +52,7 @@ For interactive video comparisons across 20 s, 60 s, and Orbia trajectories, see
 
 ## Released Checkpoints
 
-All four inference checkpoints are available on [Hugging Face](https://huggingface.co/dajiang-le/RayMem):
+All four inference checkpoints are available on [Hugging Face](https://huggingface.co/Shadow-Weave/RayMem):
 
 | Method (`--method`) | Checkpoint | Description |
 |---|---|---|
