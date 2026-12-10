@@ -40,12 +40,6 @@
   <sub>First-visit vs. revisit comparison on ClothingStore (out-and-back) and ContainerYard (loop).</sub>
 </p>
 
-<p align="center">
-  <img src="docs/figures/storage_60s.png" width="48%" alt="Persistent Memory Storage Over 60s"/>
-  <br/>
-  <sub>Persistent memory size over 60 s rollouts: RayMem scales with the explored scene rather than rollout time.</sub>
-</p>
-
 For interactive video comparisons across 20 s, 60 s, and Orbia trajectories, see the [Project Page](https://shadow-weave.github.io/RayMem/).
 
 ---
