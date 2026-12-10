@@ -464,6 +464,7 @@ h2 {
 
 .control-group {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-xs);
 }
@@ -700,16 +701,223 @@ h2 {
 }
 
 @media (max-width: 720px) {
+  .container {
+    padding-inline: var(--space-md);
+  }
+
+  .site-nav {
+    height: 3.5rem;
+  }
+
+  .nav-inner {
+    gap: var(--space-sm);
+  }
+
+  .wordmark {
+    font-size: 1.05rem;
+  }
+
+  .nav-links {
+    gap: var(--space-2xs);
+  }
+
+  .nav-links a {
+    font-size: 0.84rem;
+    padding: 0.3rem 0.55rem;
+  }
+
+  .hero {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-2xl);
+  }
+
+  .hero-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero-header h1 {
+    font-size: clamp(1.5rem, 6.4vw, 2rem);
+    line-height: 1.16;
+    margin-bottom: var(--space-sm);
+  }
+
+  .hero-lede {
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .affiliations {
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+  }
+
+  .affil-pill {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.7rem;
+  }
+
+  .actions {
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
+  }
+
+  .btn {
+    min-height: 2.45rem;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.84rem;
+  }
+
+  .band {
+    padding-block: 3rem;
+  }
+
+  .section-head {
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+  }
+
+  .section-desc {
+    font-size: 0.94rem;
+  }
+
   .highlights-grid,
-  .orbia-grid {
+  .orbia-grid,
+  .chart-strip {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .highlights-grid {
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hl-card {
+    padding: var(--space-md);
+    border-radius: 16px;
+  }
+
+  .hl-metric {
+    font-size: 1.15rem;
+  }
+
+  .hl-desc {
+    font-size: 0.85rem;
+  }
+
+  .cinema-stage,
+  .figure-card,
+  .orbia-item {
+    padding: var(--space-xs);
+    border-radius: 16px;
+  }
+
+  .video-frame,
+  .figure-sheet {
+    border-radius: 11px;
+  }
+
+  .figure-sheet {
+    padding: var(--space-xs);
+  }
+
+  .stage-bar,
+  .figure-caption {
+    padding: var(--space-xs) var(--space-2xs) 0;
+    font-size: 0.82rem;
+    gap: var(--space-xs);
+  }
+
+  .result-group + .result-group {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+  }
+
+  .result-subhead {
+    gap: var(--space-2xs);
+    margin-bottom: var(--space-md);
+  }
+
+  .result-subhead h3 {
+    font-size: 1.15rem;
+  }
+
+  .seg-bar {
+    gap: 0.4rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .seg-btn {
+    min-height: 2.2rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .player-controls {
+    padding: var(--space-sm) var(--space-2xs) 0;
+    gap: var(--space-sm);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stage-btn {
+    min-height: 2.05rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .control-sep {
+    display: none;
+  }
+
+  .meta-readout {
+    font-size: 0.8rem;
+  }
+
+  .meter {
+    margin: var(--space-xs) var(--space-2xs) 0;
+  }
+
+  .orbia-grid {
+    gap: var(--space-md);
   }
 
   .orbia-item--wide {
     grid-column: span 1;
   }
 
-  .nav-links {
-    gap: var(--space-xs);
+  .orbia-caption {
+    font-size: 0.82rem;
+    padding: var(--space-xs) var(--space-2xs) 0;
+  }
+
+  .bib-box {
+    padding: var(--space-md);
+    border-radius: 16px;
+  }
+
+  .bib-head h3 {
+    font-size: 1.15rem;
+  }
+
+  .bib-pre {
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .site-footer {
+    padding-block: var(--space-xl);
+  }
+
+  .footer-inner {
+    gap: var(--space-md);
+  }
+
+  .footer-links {
+    gap: var(--space-sm) var(--space-md);
+    font-size: 0.82rem;
   }
 }
