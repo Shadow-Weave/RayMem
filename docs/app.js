@@ -1,23 +1,65 @@
 (() => {
-  // 1. Hero video smooth 1.5x playback (16 fps native -> 24 fps) + Pause/Play button
+  // 1. Hero video smooth 1.5x playback (16 fps native -> 24 fps) + robust mobile/WeChat autoplay
   const heroVideo = document.getElementById('hero-video');
   const heroToggle = document.getElementById('hero-toggle');
 
   if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    heroVideo.playsInline = true;
     heroVideo.defaultPlaybackRate = 1.5;
     heroVideo.playbackRate = 1.5;
+
+    const syncHeroBtn = () => {
+      if (!heroToggle) return;
+      const isPaused = heroVideo.paused;
+      heroToggle.textContent = isPaused ? 'Play' : 'Pause';
+      heroToggle.setAttribute('aria-pressed', String(isPaused));
+    };
+
+    const tryAutoplay = () => {
+      heroVideo.muted = true;
+      heroVideo.playbackRate = 1.5;
+      const p = heroVideo.play();
+      if (p && typeof p.then === 'function') {
+        p.then(syncHeroBtn).catch(syncHeroBtn);
+      } else {
+        syncHeroBtn();
+      }
+    };
+
+    heroVideo.addEventListener('play', syncHeroBtn);
+    heroVideo.addEventListener('pause', syncHeroBtn);
+    heroVideo.addEventListener('loadedmetadata', tryAutoplay, { once: true });
+    heroVideo.addEventListener('canplay', tryAutoplay, { once: true });
+    document.addEventListener('WeixinJSBridgeReady', tryAutoplay, { once: true });
+
+    // Fallback for strict mobile browsers (e.g. iOS Low Power Mode): unlock on first touch/click
+    const unlockOnce = () => {
+      if (heroVideo.paused) tryAutoplay();
+    };
+    window.addEventListener('touchstart', unlockOnce, { once: true, passive: true });
+
+    // Allow tapping the hero video directly to toggle play/pause
+    heroVideo.addEventListener('click', () => {
+      if (heroVideo.paused) {
+        tryAutoplay();
+      } else {
+        heroVideo.pause();
+      }
+    });
+
+    tryAutoplay();
   }
 
   if (heroVideo && heroToggle) {
     heroToggle.addEventListener('click', () => {
       if (heroVideo.paused) {
+        heroVideo.muted = true;
+        heroVideo.playbackRate = 1.5;
         heroVideo.play().catch(() => {});
-        heroToggle.textContent = 'Pause';
-        heroToggle.setAttribute('aria-pressed', 'false');
       } else {
         heroVideo.pause();
-        heroToggle.textContent = 'Play';
-        heroToggle.setAttribute('aria-pressed', 'true');
       }
     });
   }
